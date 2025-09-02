@@ -1,0 +1,16 @@
+name: Keep Supabase Active
+
+on:
+  schedule:
+    - cron: '0 0 */3 * *'   # Раз в 3 дня в полночь по UTC
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make API request to Supabase
+        run: |
+          curl -X GET "https://nhwjdtxoqrklpcwkbtnb.supabase.co/rest/v1/admin_audit_log?select=id&limit=1" \
+          -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5od2pkdHhvcXJrbHBjd2tidG5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk4MDA5MjAsImV4cCI6MjA1NTM3NjkyMH0.uYHTRbq4RESqI9X_HeOfU_nHxdB-KxK_rvNQExNutOs" \
+          -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5od2pkdHhvcXJrbHBjd2tidG5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk4MDA5MjAsImV4cCI6MjA1NTM3NjkyMH0.uYHTRbq4RESqI9X_HeOfU_nHxdB-KxK_rvNQExNutOs"
